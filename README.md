@@ -6,7 +6,7 @@ Which plants did the detector miss or misclassify? AgriSense lets you compare re
 
 **Windows x64 local preview · 0.1.8** · [Illustrated guide](docs/HOW_TO_USE.md) · [Release notes](docs/RELEASE.md) · [Validation](docs/VALIDATION.md)
 
-**Local start** · No public download yet. From the prepared project folder run `.\installed\AgriVisionAI.exe`. The setup EXE needs the matching ZIP. The portable ZIP runs after extraction. Keep its runtime folder alongside the executable.
+**Local start** · No public download yet. This repository holds the source code and documentation. The app packages and source data are not included. From the prepared project folder run `.\installed\AgriVisionAI.exe`. The setup EXE needs the matching ZIP. The portable ZIP runs after extraction. Keep its runtime folder alongside the executable.
 
 [Five-minute walkthrough](#first-walkthrough) · [Troubleshooting](#help) · [Reproduce the pilot](#reproduce-the-pilot)
 
