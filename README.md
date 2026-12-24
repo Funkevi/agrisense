@@ -13,9 +13,9 @@ See which plants a detector missed or mislabelled in real sugar beet photos, and
 
 ## Demo
 
-[![Play the AgriSense demo video](demo/poster.jpg)](demo/agrisense-demo.mp4)
+![Animated preview of AgriSense running on three datasets, at double speed](demo/preview.gif)
 
-**[Watch the video](demo/agrisense-demo.mp4)** (4:38, no sound) or see [all 25 screenshots](demo/README.md).
+**[Download the full video](https://github.com/Funkevi/agrisense/raw/main/demo/agrisense-demo.mp4)** (mp4, 4:38, 18 MB, no sound) or see [all 25 screenshots](demo/README.md).
 
 | Photos | Used in training | Beets found | Weeds found |
 |---|---|---:|---:|

@@ -1,8 +1,8 @@
 # AgriSense demo
 
-[![Play the AgriSense demo video](poster.jpg)](agrisense-demo.mp4)
+![Animated preview of AgriSense running on three datasets, at double speed](preview.gif)
 
-**[Watch the video](agrisense-demo.mp4)** (4:38, no sound) · [Back to the project](../README.md)
+**[Download the full video](https://github.com/Funkevi/agrisense/raw/main/demo/agrisense-demo.mp4)** (mp4, 4:38, 18 MB, no sound) · [Back to the project](../README.md)
 
 ## What was run
 
@@ -71,4 +71,4 @@ Data: University of Bonn, [PhenoBench](https://www.phenobench.org/), [CC BY-SA 4
 
 Data: University of Bonn, [Sugar Beets 2016](https://www.ipb.uni-bonn.de/data/sugarbeets2016/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-The video and the University of Bonn pictures are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of that data.
+The video, the preview and the University of Bonn pictures are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of that data.
