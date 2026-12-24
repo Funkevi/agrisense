@@ -1,6 +1,6 @@
 # AgriSense 0.1.5 data extension
 
-Additional Paimio part 1 byte ranges from the same CC BY 4.0 source provide 20 labeled patches each for G0022153 (train), G0022285 (development) and G0022428 (held-out parent). The original 12 visible patches remain in training. Use [groups.ps1](../scripts/groups.ps1) to check the range hashes. The camera, physical overlap and acquisition timestamps remain unresolved.
+Additional Paimio part 1 byte ranges from the same CC BY 4.0 source provide 20 labeled patches each for G0022153 (train), G0022285 (development until 0.1.7, training from 0.1.8) and G0022428 (held-out parent). The original 12 visible patches remain in training. Use [groups.ps1](../scripts/groups.ps1) to check the range hashes. The camera, physical overlap and acquisition timestamps remain unresolved.
 
 ## Original sample
 

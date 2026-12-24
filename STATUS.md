@@ -1,3 +1,9 @@
+# AgriSense 0.1.8 · 2026-12-25
+
+Built, installed and checked on this computer. See [release notes](docs/RELEASE.md) and the [checklist](docs/acceptance.md). Open work needs a clean Windows account or outside data, as listed there.
+
+## Earlier status
+
 # AgriSense 0.1.6 · 2026-12-23
 
 Local preview installed at installed/AgriVisionAI.exe. The 0.1.5 installation is retained under .local/installed-015. No project build or inference job was active on resumption. Free shared disk was 47.39 GiB at resumption and 44.82 GiB after the portable test. All build, runtime, temp, and replay outputs were placed in this project on D:.

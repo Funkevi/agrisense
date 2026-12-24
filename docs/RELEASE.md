@@ -1,3 +1,17 @@
+# AgriSense 0.1.8 · local preview
+
+| File in dist/windows | SHA-256 |
+|---|---|
+| AgriSense-0.1.8.zip | 5F8BCFCECD7E770C4F6C8D0384E383BF54A20C0097E32645DEC7FBEC34A839D8 |
+| AgriVisionAI/AgriVisionAI.exe | D8BF15423B3FFA917A299C533BDF17133863DD423D57146D4B48B92896347DFE |
+| AgriVisionAI-Setup-x64.exe | 8531AB57D88AA03C01DA19F4B5848DBA02E15CBFA3074044F97BEF41D721A5E2 |
+
+Unsigned local build of 2026-12-25. On this computer setup filled an empty folder, refused an occupied one, and removing the program kept every run, review and setting. Going back to 0.1.7 and forward again worked. scripts/lifecycle.py repeats these checks. A clean Windows account, signing and redistribution review are still open.
+
+The build scripts run in the PowerShell included with Windows. The interface keeps its blue, orange and white colours with new roles: blue header, white page, navy side panel and orange actions. An open window now follows a live Windows light or dark change.
+
+## Previous release notes
+
 # AgriSense 0.1.7 · local preview
 
 The installer and portable ZIP stay inside the D: project. Keep the setup EXE beside the matching ZIP. Both Windows executables are unsigned.

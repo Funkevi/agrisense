@@ -18,5 +18,5 @@ for n,h in m['outputs'].items():assert core['sha']((run.parent/n).read_bytes())=
 db=sqlite3.connect((run.parent/'catalog.sqlite').resolve().as_uri()+'?mode=ro',uri=True)
 assert db.execute('select count(distinct parent),count(distinct split) from scene').fetchone()==(1,1)
 assert db.execute('pragma integrity_check').fetchone()==('ok',)
-assert m['outputs']['image_detections.csv']=='336892ee8748ebe1f32b2f546bbed8c0687c30474337d6b4ea208732a217c67c'
+assert m['outputs']['image_detections.csv']=='5d7a6d7031e673cb7592aa0ad5cf6c8f40c69f04b79d106ad5f6c20810a2248e'
 print(run.parent.name,'12 patches, 111 labels, 1 group, output digests PASS')

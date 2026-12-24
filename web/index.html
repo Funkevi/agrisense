@@ -11,23 +11,29 @@ function apply(){
 apply();pref.onchange=()=>{if(choice==='System')apply()};
 </script>
 <style>
-:root{color-scheme:light;--bg:#F2F7FF;--panel:#FFFFFF;--ink:#09254A;--muted:#39577B;--edge:#6985A7;--focus:#BA4800;--active:#1458C8;--on:#FFFFFF;--error:#9F3900;--axis:var(--muted);--map:var(--bg);--tip:var(--panel);--dialog:var(--panel)}
-[data-scheme=Dark]{color-scheme:dark;--bg:#071A33;--panel:#102B50;--ink:#FFFFFF;--muted:#BCD7FF;--edge:#7496BF;--focus:#FF973D;--active:#90C5FF;--on:#071A33;--error:#FFAB67}
+:root{color-scheme:light;--bg:#FFFFFF;--panel:#F2F7FF;--ink:#09254A;--muted:#39577B;--edge:#6985A7;--focus:#1458C8;--active:#BA4800;--on:#FFFFFF;--pick:#09254A;--onpick:#FFFFFF;--error:#9F3900;--axis:var(--muted);--map:var(--bg);--tip:var(--panel);--dialog:var(--panel)}
+[data-scheme=Dark]{color-scheme:dark;--bg:#071A33;--panel:#102B50;--ink:#FFFFFF;--muted:#BCD7FF;--edge:#7496BF;--focus:#90C5FF;--active:#FF973D;--on:#071A33;--pick:#FFFFFF;--onpick:#071A33;--error:#FFAB67}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.45 'Segoe UI',sans-serif;margin:auto;max-width:1600px;padding:0 clamp(12px,3vw,50px)}
 header,nav,.row,label,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-header,.row,footer{justify-content:space-between}header{padding:16px 0;border-bottom:1px solid var(--edge)}strong{min-width:0;font-size:clamp(18px,5vw,23px);letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
+header,.row,footer{justify-content:space-between}header{padding:16px 0}strong{min-width:0;font-size:clamp(18px,5vw,23px);letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
 button,select,summary{background:var(--panel);color:var(--ink);border:1px solid var(--edge);font:inherit;font-weight:600;padding:10px 14px;min-height:46px;border-radius:10px;cursor:pointer;max-width:100%}
-button[aria-pressed=true],.primary{background:var(--active);color:var(--on);border-color:var(--active)}
+.primary{background:var(--active);color:var(--on);border-color:var(--active)}
+button[aria-pressed=true]{background:var(--pick);color:var(--onpick);border-color:var(--pick)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 small,p,footer{color:var(--muted)}small{font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,32%);gap:24px;margin:20px 0}
 aside,section{min-width:0}aside{padding:20px;background:var(--panel);border-radius:16px;align-self:start}
 canvas{display:block;width:100%;max-height:76vh;object-fit:contain;background:#071A33;border-radius:14px}
 nav{margin:14px 0}nav button{flex:1;padding:10px 6px}h1{font-size:23px;margin:6px 0 14px;overflow-wrap:anywhere}h2{margin:12px 0 4px;font-size:26px}
 b,em{display:inline-block;padding:5px 10px;background:#90C5FF;color:#071A33;border-radius:6px;font-weight:650;font-style:normal}em{background:#FF973D}
-summary{margin-top:10px}footer{font-size:14px;padding-bottom:20px}#status{font-weight:600;color:var(--active)}#failure{color:var(--error)}[hidden]{display:none}
+summary{margin-top:10px}footer{font-size:14px;padding-bottom:20px}#status{font-weight:600}#failure{color:var(--error)}[hidden]{display:none}
 @media(max-width:790px){main{display:flex;flex-direction:column;gap:10px}aside{width:100%;padding:12px}header{padding:10px 0}nav{margin:8px 0}canvas{max-height:55vh}}
+header{background:#1458C8;color:#FFFFFF;border-bottom:4px solid #FF973D}header :is(small,label,span,strong,b){color:#FFFFFF}header :is(button,select){background:#FFFFFF;color:#09254A;border-color:#FFFFFF}header :is(button,select):hover{background:#E2EEFF;color:#09254A;outline:none}header :is(button,select):focus-visible{outline:3px solid #FFFFFF!important;outline-offset:3px}
+/* The page body is centred, so the header colour is painted out to both edges. */
+header{border-bottom:0;padding-bottom:20px;border-image:linear-gradient(#1458C8 calc(100% - 4px),#FF973D 0) fill 0/0/0 100vw}
+aside{color-scheme:dark;color:#FFFFFF;--panel:#09254A;--ink:#FFFFFF;--muted:#BCD7FF;--edge:#7496BF;--focus:#90C5FF;--active:#FF973D;--on:#071A33;--pick:#FFFFFF;--onpick:#071A33;--error:#FFAB67}
+aside :is(button:not(.primary,[aria-pressed=true]),select,summary){background:#102B50}
 </style>
-<header><strong><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1458C8"/><circle cx="28" cy="12" r="6" fill="#FF973D"/><path d="M6 13Q23 15 27 34M6 21Q16 22 19 34M6 28L10 34M24 23L35 19M29 29L35 27" stroke="#FFFFFF" fill="none" stroke-width="3"/></svg><span>AgriSense</span></strong>
+<header><strong><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#09254A"/><circle cx="28" cy="12" r="6" fill="#FF973D"/><path d="M6 13Q23 15 27 34M6 21Q16 22 19 34M6 28L10 34M24 23L35 19M29 29L35 27" stroke="#FFFFFF" fill="none" stroke-width="3"/></svg><span>AgriSense</span></strong>
 <small id=status>Offline · Local only · No sync</small><label>Theme <select id=theme><option>System</option><option>Light</option><option>Dark</option></select></label></header>
 <main><section><canvas width=1280 height=1280 aria-label="RGB crop patch. B marks sugar beet and W marks weed."></canvas></section><aside>
 <small>PHOTO ONLY &nbsp; / &nbsp; PAIMIO SB 2023</small><h1 id=title>No paired images loaded</h1>
@@ -63,7 +69,7 @@ function render(){
  for(let [index,[k,x,y,r,b]] of boxes.entries()){ctx.strokeStyle='#071A33';ctx.lineWidth=8;ctx.strokeRect(x,y,r-x,b-y);ctx.strokeStyle=ctx.fillStyle=k?'#FF973D':'#90C5FF';ctx.lineWidth=4;ctx.strokeRect(x,y,r-x,b-y);ctx.font='bold 26px sans-serif';ctx.strokeStyle='#071A33';ctx.strokeText((k?'W':'B')+(mode===1?' #'+index:''),Math.min(x+4,1170),Math.min(y+26,1275));ctx.fillText((k?'W':'B')+(mode===1?' #'+index:''),Math.min(x+4,1170),Math.min(y+26,1275))}
  legend.hidden=!mode;
  count.textContent=mode?boxes.length+(mode===1?' annotations':' candidates · '+boxes.filter(v=>v[0]===0).length+' beet / '+boxes.filter(v=>v[0]===1).length+' weed'):'Original photo';
- note.textContent=['No overlays','Match the box number to Review label. Unmarked areas are unknown.','Green regions on training imagery. Many plants can be missed.'][mode]};
+ note.textContent=['No overlays','Match the box number to Review label. Unmarked areas are unknown.','Training imagery. On one unfamiliar photo the detector found no beets. Check Labels.'][mode]};
  im.src=d.id+'.jpg'
 }
 buttons.forEach((b,i)=>b.onclick=()=>{mode=i;render()});select.onchange=render;render()

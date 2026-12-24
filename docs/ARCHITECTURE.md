@@ -26,3 +26,5 @@ flowchart TD
 ## Service boundary
 
 There is no listening API, cloud deployment, external map provider or offline synchronization service. The desktop and browser share the saved run. Location-based operations remain unavailable pending field evidence.
+
+src/scheme.py passes a live Windows light or dark change to the open desktop page. src/detector.py finds and labels plants for new runs. Saved runs keep the results of the version that made them.

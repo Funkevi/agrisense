@@ -19,7 +19,7 @@ if package.is_dir():
     for doc in (package / 'docs').glob('*.md'):
         assert doc.resolve() == doc
         if doc.name == 'RELEASE.md':
-            doc.write_text('# AgriSense 0.1.7\n\nLocal unsigned preview. The setup executable and SHA256SUMS.txt are distributed alongside the portable ZIP.\n', encoding='utf8')
+            doc.write_text('# AgriSense 0.1.8\n\nLocal unsigned preview. The setup executable and SHA256SUMS.txt are distributed alongside the portable ZIP.\n', encoding='utf8')
             continue
         relative = doc.relative_to(package).as_posix()
         def rewrite(match):

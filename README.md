@@ -4,7 +4,7 @@ Which plants did the detector miss or misclassify? AgriSense lets you compare re
 
 ![AgriSense showing provider labels on a Paimio sugar beet patch](docs/images/overview.png)
 
-**Windows x64 local preview · 0.1.7** · [Illustrated guide](docs/HOW_TO_USE.md) · [Release notes](docs/RELEASE.md) · [Validation](docs/VALIDATION.md)
+**Windows x64 local preview · 0.1.8** · [Illustrated guide](docs/HOW_TO_USE.md) · [Release notes](docs/RELEASE.md) · [Validation](docs/VALIDATION.md)
 
 **Local start** · No public download yet. From the prepared project folder run `.\installed\AgriVisionAI.exe`. The setup EXE needs the matching ZIP. The portable ZIP runs after extraction. Keep its runtime folder alongside the executable.
 
@@ -16,7 +16,7 @@ Open **AgriVisionAI.exe** in the project's installed folder. The original filena
 
 1. Select **G0022035_b_0_0** and choose **Photo** to see the original RGB image.
 2. Choose **Labels**. B marks sugar beet and W marks weeds. Match the number beside a box to the entry in **Review label**.
-3. Choose **Baseline**. The first patch has 14 annotations and 14 candidates. Compare their positions. The updated baseline predicts both classes but missed 96 of 111 beet annotations on a separate photo. Matching totals alone say nothing about accuracy.
+3. Choose **Baseline**. The first patch has 14 annotations and 15 candidates. Compare their positions. On four separate photos the detector found 147 of 404 beets and 301 of 415 weeds, and on one of them it missed every beet. Totals alone say nothing about accuracy.
 
 4. In **Theme** choose Light, Dark or System. Your patch stays selected.
 5. Use **Review label** to record a supported finding. **Export reviews** saves expert_reviews.csv in the runtime subfolder shown below the viewer. The detections file is in the run folder.
@@ -25,7 +25,7 @@ Open **AgriVisionAI.exe** in the project's installed folder. The original filena
 
 ## Reproduce the pilot
 
-Use PowerShell 7 on Windows x64 with .NET Framework 4.8. The working directory is fixed to D:\Chatgpt projects\AgriVision-AI. Allow 4 GiB of free space. First setup and data acquisition need HTTPS access. Existing runs work offline.
+Use Windows PowerShell 5.1 or PowerShell 7 on Windows x64 with .NET Framework 4.8. The working directory is fixed to D:\Chatgpt projects\AgriVision-AI. Allow 4 GiB of free space. First setup and data acquisition need HTTPS access. Existing runs work offline.
 
 ```powershell
 Set-Location -LiteralPath 'D:\Chatgpt projects\AgriVision-AI'
@@ -50,7 +50,7 @@ flowchart LR
     E --> F[Local review history]
 ```
 
-The [architecture](docs/ARCHITECTURE.md) describes the runtime and storage boundaries. A randomly initialized [classifier](docs/MODEL_CARD.md) trains on 297 labeled boxes from two parent photos. The 12 crops may overlap. Predictions have no independent performance estimate. Missing location, ground scale and access evidence prevent area measurement and route planning.
+The [architecture](docs/ARCHITECTURE.md) describes the runtime and storage boundaries. A randomly initialized [classifier](docs/MODEL_CARD.md) trains on 496 labeled boxes from three parent photos. The 12 crops may overlap. Predictions have no independent performance estimate. Missing location, ground scale and access evidence prevent area measurement and route planning.
 
 ## Help
 

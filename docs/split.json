@@ -1,9 +1,7 @@
 {
   "train": [
     "G0022035",
-    "G0022153"
-  ],
-  "development": [
+    "G0022153",
     "G0022285"
   ],
   "held_out_parent": [

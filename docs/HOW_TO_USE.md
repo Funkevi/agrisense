@@ -1,12 +1,12 @@
 # How to use AgriSense
 
-This Windows x64 preview answers one question. Which green patches deserve a second look? It works offline with one displayed sugar beet photo and a second training photo. The 12 patches may overlap.
+This Windows x64 preview answers one question. Which green patches deserve a second look? It works offline with one displayed sugar beet photo and two more training photos. The 12 patches may overlap.
 
 ## 1. Open a real sample
 
-Use the project folder on D: with PowerShell 7. Keep 4 GiB free for installation and rollback. Windows needs .NET Framework 4.8 and the Qt runtime prerequisites. The local build includes Python and Qt. No GPU or server is required.
+Use the project folder on D: with Windows PowerShell 5.1 or PowerShell 7. Keep 4 GiB free for installation and rollback. Windows needs .NET Framework 4.8 and the Qt runtime prerequisites. The local build includes Python and Qt. No GPU or server is required.
 
-For the local installer, keep AgriVisionAI-Setup-x64.exe beside AgriSense-0.1.7.zip in dist/windows. Check SHA256SUMS.txt and follow your organization's policy for unsigned software. Setup extracts into installed and refuses an existing installation. For portable use, keep the complete extracted directory together inside this project. Run AgriVisionAI.exe in installed or dist/windows/AgriVisionAI. The original filenames preserve automation compatibility.
+For the local installer, keep AgriVisionAI-Setup-x64.exe beside AgriSense-0.1.8.zip in dist/windows. Check SHA256SUMS.txt and follow your organization's policy for unsigned software. Setup extracts into installed and refuses an existing installation. For portable use, keep the complete extracted directory together inside this project. Run AgriVisionAI.exe in installed or dist/windows/AgriVisionAI. The original filenames preserve automation compatibility.
 
 In the prepared workspace the latest run opens automatically. A new workspace needs data and a run first. There is no separate project wizard. From the project root use
 
@@ -34,7 +34,7 @@ For portable processing substitute dist\windows\AgriVisionAI for installed. The 
 
 ![3. Classifier candidates in the dark viewer](images/results.png)
 
-**3** · Choose **Baseline**. Compare the locations and sizes of the 14 candidates with the labels. Matching totals can hide missed plants and extra boxes. These results come from training imagery. Under **Theme**, choose **Light**, **Dark** or **System**. The desktop saves this setting locally.
+**3** · Choose **Baseline**. Compare the locations and sizes of the 15 candidates with the labels. Totals can hide missed plants and extra boxes. These results come from training imagery. Under **Theme**, choose **Light**, **Dark** or **System**. The desktop saves this setting locally.
 
 ## 3. Save a review
 
@@ -56,4 +56,4 @@ Each completed run includes image_detections.csv with pixel-edge coordinates and
 
 
 **Known issue** — The updated classifier remains experimental. Use Labels when checking provider classes. See [validation](VALIDATION.md).
-Version 0.1.7 also needs scripts/groups.ps1 for the extra Paimio image slices. The displayed photo remains G0022035. The classifier fits 297 provider boxes on two source photos. On a separate photo it missed 96 of 111 beet annotations. Use the predictions for comparison only.
+Version 0.1.8 also needs scripts/groups.ps1 for the extra Paimio image slices. The displayed photo remains G0022035. The detector trains on 496 provider boxes from three source photos. On four other photos it found 147 of 404 beets and 301 of 415 weeds. On G0022428 it found none of the 111 beets. Use the predictions for comparison only.

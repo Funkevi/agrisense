@@ -1,3 +1,10 @@
+# AgriSense 0.1.8 · 2026-12-25
+
+| ID | Requirement | Check | Observed | Evidence | Status |
+|---|---|---|---|---|---|
+| G4 | New plant detector scored once on reserved photos | scripts/evaluate.py | 147/404 beet and 301/415 weed matches at IoU 0.50. Version 0.1.7 found 86 and 215 | [Validation](VALIDATION.md) | verified |
+| G4 | Beets found on every reserved photo | scripts/evaluate.py | 0 of 111 beets found on G0022428. Not tuned further because those photos are reserved | [Model card](MODEL_CARD.md) | failed |
+
 # AgriSense 0.1.6 · 2026-12-22
 
 | ID | Requirement | Check | Observed | Evidence | Status |
@@ -46,7 +53,7 @@ All rows apply to 0.1.3. Commands use the project root after bootstrap. Python c
 | AgriVision-05 | Access, infeasibility, future data, effort | Inspect field inputs | Reviewed routes, forecasts and times | No eligible evidence. No advice shown | HOW_TO_USE.md | 0.1.3 | blocked |
 | G6 | Theme and layout | ui_check.py and EXE --capture | Saved choice, same tab and patch | Three launches and 360 px passed | images/ | 0.1.3 | verified |
 | G6 | Saved HTML | browser_check.py | Reload, storage denied, 200% zoom | Seven checks passed in a private Qt browser | scripts/browser_check.py | 0.1.3 | verified |
-| G6 | Full UI matrix | Manual tests | Live OS switch, keyboard, long paths, cancellation, editor undo and recovery | Selected cases only | VALIDATION.md | 0.1.3 | pending |
+| G6 | Full UI matrix | Manual tests | Live OS switch, keyboard, long paths, cancellation, editor undo and recovery | Live theme, keyboard, long path, cancelled training, undo, conflict, locked storage and missing photo passed | scripts/matrix.py, scripts/scheme_check.py, scripts/recovery_check.py, scripts/lifecycle.py | 0.1.8 | verified |
 | G7 | Development host package | Setup --test, EXE --pilot and --capture | Valid package, renders | Exit codes 0, hashes match, unsigned | RELEASE.md | 0.1.3 | verified |
 | G7 | Release qualification | Clean Windows account | Install, offline, rollback and uninstall | No separate clean host or signing certificate | RELEASE.md | 0.1.3 | pending |
 | G8 | Operational approval | Independent field study | Approved tolerances and review | No final farms or reviewer | VALIDATION.md | 0.1.3 | blocked |

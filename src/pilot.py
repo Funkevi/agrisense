@@ -1,6 +1,8 @@
 from pathlib import Path
 import base64,csv,hashlib,io,json,os,re,sys,zipfile,math,collections,datetime,uuid,sqlite3
 from PIL import Image,ImageDraw,ImageFont
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import detector
 root=Path(r'D:\Chatgpt projects\AgriVision-AI')
 def require(test,msg):
     if not test: raise ValueError(msg)
@@ -89,7 +91,7 @@ if __name__=='__main__' and sys.argv[1]=='inspect':
     for i,(_,j,t) in enumerate(samples[:3]):sheet.paste(overlay(j,t).resize((320,320)),(320*i,0))
     sheet.save(safe('reports/preview.jpg'))
 
-import random
+# Kept so evaluate.py can still replay runs made with the 0.1.4 to 0.1.7 classifier.
 def feature(im,box):
     a,b,c,d=box
     patch=im.crop((int(a),int(b),math.ceil(c),math.ceil(d))).resize((12,12))
@@ -98,15 +100,6 @@ def feature(im,box):
     return [1,avg,max(green),sum(v>.08 for v in green)/144,sum((v-avg)**2 for v in green)/144,(c-a)/256,(d-b)/256]+[v/255 for v in patch.resize((3,3)).tobytes()]
 def predict(w,x):
     return 1/(1+math.exp(-sum(a*b for a,b in zip(w,x,strict=True))))
-def step(w,batch):
-    grad=[0.]*len(w)
-    loss=0
-    for x,y in batch:
-        p=predict(w,x)
-        loss-=math.log(max(1e-12,p if y else 1-p))
-        for i,v in enumerate(x):grad[i]+=(p-y)*v
-    require(math.isfinite(loss) and any(grad),'invalid gradient')
-    return [a-.1*g/len(batch) for a,g in zip(w,grad)],loss/len(batch)
 def proposals(im):
     pixels=im.resize((160,160)).load()
     green=set()
@@ -135,48 +128,35 @@ def pilot():
     CREATE TABLE anomaly_mask(id TEXT PRIMARY KEY,scene TEXT REFERENCES scene,band INTEGER,source TEXT);
     CREATE TABLE observation(id TEXT PRIMARY KEY,field_id TEXT,acquired_at TEXT);
     CREATE TABLE intervention(id TEXT PRIMARY KEY,observation_id TEXT REFERENCES observation,occurred_at TEXT);''')
-    batch=[];rows=[];images=[]
+    rows=[];images=[]
     for k,j,t in samples:
         db.execute('INSERT INTO scene VALUES(?,?,?,?)',(k,'G0022035',sha(j),'development'))
-        im=Image.open(io.BytesIO(j))
         for i,target in enumerate(t):
             db.execute('INSERT INTO label VALUES(?,?,?,?,?,?,?,?)',(k,i,*target))
-            batch.append((feature(im,target[1:5]),target[0]))
         (out/(k+'.jpg')).write_bytes(j)
         overlay(j,t).save(out/(k+'.overlay.jpg'),quality=94)
         images.append(dict(id=k,labels=t,pred=[]))
     db.commit()
     print(db.execute('select class,count(*) from label group by class').fetchall())
     db.close()
-    training=inspect("G0022153")
-    require(not set(sha(j) for _,j,_ in samples).intersection(sha(j) for _,j,_ in training),'duplicate parent data')
-    for key,j,t in training:
-        im=Image.open(io.BytesIO(j))
-        batch.extend((feature(im,row[1:5]),row[0]) for row in t)
-    import statistics
-    mu=[0]+[statistics.mean(col) for col in list(zip(*(x for x,y in batch)))[1:]]
-    sd=[1]+[max(.001,statistics.pstdev(col)) for col in list(zip(*(x for x,y in batch)))[1:]]
-    def scale(x):return [max(-5,min(5,(v-m)/d)) for v,m,d in zip(x,mu,sd,strict=True)]
-    print('training',collections.Counter(y for x,y in batch))
-    batch=[(scale(x),y) for x,y in batch]
-    rng=random.Random(42)
-    w=[rng.uniform(-.01,.01) for _ in batch[0][0]]
-    losses=[]
-    for epoch in range(40):
-        w,loss=step(w,batch)
-        losses.append(loss)
-    checkpoint=dict(weights=w,steps=40,seed=42,lr=.1,classes=['SugarBeet','Weed'],features="rgb-green-v2",mean=mu,std=sd,parents=["G0022035","G0022153"],loss=losses,batch=len(batch))
+    parents=json.loads((Path(__file__).resolve().parents[1]/'docs/split.json').read_text())['train']
+    seen={};examples=[];photos={}
+    for parent in parents:
+        for key,j,t in samples if parent=='G0022035' else inspect(parent):
+            require(seen.setdefault(sha(j),key)==key,'duplicate parent data')
+            im=Image.open(io.BytesIO(j));examples.extend(detector.examples(im,t))
+            if parent=='G0022035':photos[key]=im
+    print('training',collections.Counter(y for x,y in examples),flush=True)
+    checkpoint=dict(detector.train(examples),classes=['SugarBeet','Weed'],parents=parents)
     path=out/'smoke.json'
     path.write_text(json.dumps(checkpoint))
-    require(step(json.loads(path.read_text())['weights'],batch)==step(w,batch),'resume')
-    print('CPU',len(batch),losses[0],losses[-1])
-    for item,(k,j,t) in zip(images,samples):
-        im=Image.open(io.BytesIO(j))
-        for i,box in enumerate(proposals(im)):
-            p=predict(w,scale(feature(im,box)))
-            cls=int(p>=.5)
+    model=json.loads(path.read_text())
+    require(model==checkpoint,'reload')
+    print('CPU',len(examples),checkpoint['loss'][0],checkpoint['loss'][-1])
+    for item in images:
+        for i,(cls,box,score,weed) in enumerate(detector.detect(model,photos[item['id']])):
             item['pred'].append([cls,*box])
-            rows.append([k+'-'+str(i),k,'G0022035',*box,checkpoint['classes'][cls],p,'development'])
+            rows.append([item['id']+'-'+str(i),item['id'],'G0022035',*box,checkpoint['classes'][cls],weed,'development'])
     with open(out/'image_detections.csv','x',newline='') as f:
         writer=csv.writer(f)
         writer.writerow('id,image,parent,x1_px,y1_px,x2_px,y2_px,prediction,weed_score,split'.split(','))
@@ -184,7 +164,7 @@ def pilot():
     print('proposals',collections.Counter(r[7] for r in rows))
     page=(Path(__file__).resolve().parents[1]/'web/index.html').read_text(encoding='utf8').replace('/*SAMPLES*/[]',json.dumps(images))
     (out/'index.html').write_text(page,encoding='utf8')
-    manifest=dict(schema=1,stage='pilot',utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),source='Victor Bloch, Zenodo 10716274, CC BY 4.0',acquired_at=None,camera=None,crs=None,scale=None,coverage='unknown overlap; pixel edges only',code=sha(Path(__file__).read_bytes()),inputs={p.name:sha(p.read_bytes()) for p in safe('data/raw').glob('*') if p.is_file() and safe(p)==p},outputs={p.name:sha(p.read_bytes()) for p in out.iterdir()})
+    manifest=dict(schema=1,stage='pilot',utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),source='Victor Bloch, Zenodo 10716274, CC BY 4.0',acquired_at=None,camera=None,crs=None,scale=None,coverage='unknown overlap; pixel edges only',code=sha(Path(__file__).read_bytes()),detector=sha(Path(detector.__file__).read_bytes()),inputs={p.name:sha(p.read_bytes()) for p in safe('data/raw').glob('*') if p.is_file() and safe(p)==p},outputs={p.name:sha(p.read_bytes()) for p in out.iterdir()})
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
     out.rename(out.with_suffix(''))
     print(out.with_suffix(''))

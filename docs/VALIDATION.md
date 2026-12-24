@@ -1,3 +1,25 @@
+# AgriSense 0.1.8 validation · 2026-12-24
+
+The detector now proposes boxes at six greenness levels and scores them as soil, beet or weed. On G0022285 the old proposals overlapped fewer than half of the labeled plants. The new ones reach 71% to 93% of plants, depending on photo and class.
+
+Settings were chosen with leave-one-photo-out runs on the three training photos only ([crossval.py](../scripts/crossval.py)): 124 of 220 beets and 127 of 276 weeds matched on photos left out of training. The four photos below were then scored once with fixed settings. Match rule as before, one-to-one at intersection over union 0.50.
+
+| Photo | Beet matches / labels | Beet predictions | Weed matches / labels | Weed predictions | Beet AP50 | Weed AP50 |
+|---|---:|---:|---:|---:|---:|---:|
+| G0022111 | 43/94 | 56 | 62/94 | 212 | 0.444 | 0.471 |
+| G0022239 | 54/112 | 67 | 81/107 | 225 | 0.480 | 0.583 |
+| G0022373 | 50/87 | 86 | 68/110 | 105 | 0.530 | 0.601 |
+| G0022428 | 0/111 | 2 | 90/104 | 247 | 0.000 | 0.615 |
+| **All four** | 147/404 | 211 | 301/415 | 789 | 0.347 | 0.503 |
+
+The 0.1.7 model matched 86 of 404 beets and 215 of 415 weeds on the same four photos.
+
+**Failure to know about.** On G0022428 the detector found 0 of 111 beets, where 0.1.7 found 15. It predicted only 2 beets there and 247 weeds. The model is not reliable on unfamiliar photos. These four photos had been seen in earlier evaluations, so this is a diagnostic, not an independent test. They were not used to choose settings and must not be tuned on. A fix needs new labeled training photos or an independent farm. [Machine-readable results](detector-0.1.8.json)
+
+Reproduce with `scripts/crossval.py '{"epochs": 35}'`, `src/pilot.py pilot`, `scripts/evaluate.py` and `scripts/verify.py`.
+
+## Earlier validation
+
 # AgriSense 0.1.5 · 2026-12-22
 
 The class list confirms 0 SugarBeet and 1 Weed. Legacy weed scores ranged from 0.779 to 0.875 on beet targets and 0.742 to 0.917 on weed targets. All proposals exceeded 0.740. The original unscaled model had 94 weed examples versus 17 beets. No reversed labels were found. The current model changes training coverage, scaling and features together. Their individual effects have not been isolated.

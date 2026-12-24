@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Windows.Forms;
 using System.Security.Cryptography;
 using System.IO.Compression;
-[assembly:System.Reflection.AssemblyVersion("0.1.7.0")]
+[assembly:System.Reflection.AssemblyVersion("0.1.8.0")]
 [assembly:System.Reflection.AssemblyProduct("AgriSense")]
 class App {
  const string root=@"D:\Chatgpt projects\AgriVision-AI";
@@ -22,7 +22,7 @@ class App {
  foreach(string key in "TEMP TMP TMPDIR USERPROFILE HOME APPDATA LOCALAPPDATA XDG_CACHE_HOME PYTHONPYCACHEPREFIX".Split(' ')) Environment.SetEnvironmentVariable(key,temp);
  Directory.SetCurrentDirectory(root);
 #if SETUP
- string zip=Check(home+@"\AgriSense-0.1.7.zip");
+ string zip=Check(home+@"\AgriSense-0.1.8.zip");
  using(var s=File.OpenRead(zip))if(BitConverter.ToString(SHA256.Create().ComputeHash(s)).Replace("-","")!="HASHVALUE")throw new IOException("Archive checksum mismatch");
  string target=Check(root+@"\installed");
  if(Directory.Exists(target))throw new IOException("Existing installation preserved");

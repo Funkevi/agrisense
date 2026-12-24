@@ -1,3 +1,11 @@
+# AgriSense 0.1.8 model
+
+Pure Python on CPU ([detector.py](../src/detector.py)). Proposals come from six green-excess levels and three joining distances on a 160 × 160 copy. Each proposal is described by 69 values: greenness, edges, surroundings, size, plant color and a 4 × 4 thumbnail. One hidden layer of 16 units separates soil or partial plants, sugar beet and weed. Training uses 3,371 examples from three photos, class weights that balance the three groups, 35 passes, seed 42 and learning rate 0.004 falling to zero. A box is shown at score 0.55 or higher, after removing overlaps above 0.30.
+
+No third-party model or learned weights. Scores are not calibrated. On photo G0022428 it found no beets, see [validation](VALIDATION.md). No treatment, yield or operational use.
+
+## Earlier models
+
 # AgriSense 0.1.5
 
 The active CPU model uses 34 inputs including a bias, four excess-green statistics, width, height and 27 RGB values. Training-only population standardization uses a 0.001 scale floor and clips standardized features to ±5. No trainable parameters are imported. The 40 full-batch steps use seed 42 and learning rate 0.1. Loss fell from 0.69178 to 0.45608. Scores remain uncalibrated. Beet misses are frequent.

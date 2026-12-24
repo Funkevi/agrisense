@@ -27,12 +27,15 @@ class Page(QWebEnginePage):
             if '--capture' not in sys.argv:
                 try:themefile.write_text(mode)
                 except OSError:self.runJavaScript("failure.textContent='Theme could not be saved.'")
-            colors=('#071A33','#FFFFFF','#102B50') if actual=='Dark' else ('#F2F7FF','#09254A','#FFFFFF')
-            app.setStyleSheet('QWidget {background:%s;color:%s} QPushButton,QComboBox {background:%s;padding:10px;min-height:24px} QPushButton:focus,QComboBox:focus {border:3px solid %s}'%(colors+(('#FF973D' if actual=='Dark' else '#BA4800'),)))
+            colors=('#071A33','#FFFFFF','#102B50') if actual=='Dark' else ('#FFFFFF','#09254A','#F2F7FF')
+            app.setStyleSheet('QWidget {background:%s;color:%s} QPushButton,QComboBox {background:%s;padding:10px;min-height:24px} QPushButton:focus,QComboBox:focus {border:3px solid %s}'%(colors+(('#90C5FF' if actual=='Dark' else '#1458C8'),)))
         if msg.startswith('AgriVisionAction:'):
             action=actions.get(msg.split(':')[-1])
             if action:QTimer.singleShot(0,action)
 page=Page(profile,view)
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from scheme import follow_device_theme
+follow_device_theme(app,page)
 script=QWebEngineScript()
 script.setInjectionPoint(QWebEngineScript.DocumentCreation)
 script.setWorldId(QWebEngineScript.MainWorld)
