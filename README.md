@@ -9,7 +9,23 @@ See which plants a detector missed or mislabelled in real sugar beet photos, and
 > [!NOTE]
 > This is a research preview. The repository holds the source code, tests and documentation. There is no app download yet. The detector is experimental and unreliable on new photos, so do not use it for spraying, plant counts or any other field decision.
 
-[Features](#features) · [Screenshots](#screenshots) · [Results](#results) · [Proof](#proof) · [Architecture](#architecture) · [Get started](#get-started) · [Limits](#limits) · [Credits](#credits)
+[Demo](#demo) · [Features](#features) · [Screenshots](#screenshots) · [Results](#results) · [Proof](#proof) · [Architecture](#architecture) · [Get started](#get-started) · [Limits](#limits) · [Credits](#credits)
+
+## Demo
+
+[![Play the AgriSense demo video](demo/poster.jpg)](demo/agrisense-demo.mp4)
+
+**[Watch the video](demo/agrisense-demo.mp4)** (4:38, no sound) or see [all 25 screenshots](demo/README.md).
+
+| Photos | Used in training | Beets found | Weeds found |
+|---|---|---:|---:|
+| PaimioSB2023, Finland, 12 crops | Yes. The app's own sample | 12 of 17 | 71 of 94 |
+| PhenoBench drone photos, May and June 2020, 12 photos | No | **44 of 114** | **0 of 75** |
+| Sugar Beets 2016 robot photos, 23 May 2016, 12 photos | No | **12 of 31** | **1 of 69** |
+
+**The detector does not work well on new fields yet.** It drew 143 beet boxes on the PhenoBench photos and 128 on the robot photos, so most of its boxes there were wrong too.
+
+The app is built for one fixed sample. The other photos ran in separate copies with the sample settings changed. Training and detection were left as they are, and nothing was tuned on the new photos.
 
 ## Features
 
@@ -158,6 +174,7 @@ Setup on a second computer has not been tested yet. The [user guide](docs/HOW_TO
 ## Project layout
 
 ```text
+demo/        video and screenshots from runs on three datasets
 docs/        guide, architecture, validation, checklist, scores, screenshots
 packaging/   Windows launcher and installer source
 scripts/     setup, download, scoring and automated checks
@@ -169,7 +186,7 @@ Folder and program names keep the project's original name, AgriVision-AI.
 
 ## Limits
 
-- All photos come from one public collection at one place, so other farms were never tested.
+- The app's own photos come from one public collection at one place. On 24 photos from two other collections it found 56 of 145 beets and 1 of 144 weeds, see [Demo](#demo).
 - The photos have no location or scale. The app cannot give hectares, plant density or routes.
 - Some crops may overlap on the ground, so labels do not add up to a plant count.
 - The detector's scores are not probabilities.
@@ -189,5 +206,7 @@ Folder and program names keep the project's original name, AgriVision-AI.
 ## Credits
 
 Photos and labels: Victor Bloch, [PaimioSB2023](https://zenodo.org/records/10716274), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). AgriSense crops the photos and draws boxes over them. The author has not endorsed this app.
+
+The demo also shows University of Bonn photos from [PhenoBench](https://www.phenobench.org/) and [Sugar Beets 2016](https://www.ipb.uni-bonn.de/data/sugarbeets2016/), both [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized and with boxes drawn over them. The demo video and those pictures are shared under the same licence.
 
 No licence has been chosen for the source code yet, so please ask before reusing it. Libraries keep their own licences. See [origins](ORIGIN.md).
