@@ -1,0 +1,22 @@
+{
+  "train": [
+    "G0022035",
+    "G0022153"
+  ],
+  "development": [
+    "G0022285"
+  ],
+  "held_out_parent": [
+    "G0022428"
+  ],
+  "scope": "parent-separated diagnostic only; no final farm or run",
+  "G0022111": [
+    "G0022111"
+  ],
+  "G0022239": [
+    "G0022239"
+  ],
+  "G0022373": [
+    "G0022373"
+  ]
+}

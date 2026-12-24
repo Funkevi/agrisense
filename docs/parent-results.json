@@ -1,0 +1,180 @@
+{
+  "run": "f0edc1b3a1ef4f99bfe290a0d148965f",
+  "checkpoint_sha256": "f218040493bc86038fddb5930c0ea1cb19f83eaea33e12d054c7cc941a70a6b4",
+  "groups": {
+    "train": {
+      "patches": 32,
+      "metrics": [
+        {
+          "ap": 0.07368449069015562,
+          "class_id": 0,
+          "predictions": 55,
+          "references": 91,
+          "matches": 12,
+          "unmatched_candidates": 43,
+          "missed_annotations": 79,
+          "count_mae_per_patch": 1.4375,
+          "count_bias_per_patch": -1.125,
+          "ap50_95": 0.028572413495238102
+        },
+        {
+          "ap": 0.21611845137894384,
+          "class_id": 1,
+          "predictions": 207,
+          "references": 206,
+          "matches": 79,
+          "unmatched_candidates": 128,
+          "missed_annotations": 127,
+          "count_mae_per_patch": 2.59375,
+          "count_bias_per_patch": 0.03125,
+          "ap50_95": 0.0874642148255845
+        }
+      ]
+    },
+    "development": {
+      "patches": 20,
+      "metrics": [
+        {
+          "ap": 0.049009998029708624,
+          "class_id": 0,
+          "predictions": 94,
+          "references": 129,
+          "matches": 21,
+          "unmatched_candidates": 73,
+          "missed_annotations": 108,
+          "count_mae_per_patch": 2.95,
+          "count_bias_per_patch": -1.75,
+          "ap50_95": 0.01712695951148748
+        },
+        {
+          "ap": 0.14854783108391612,
+          "class_id": 1,
+          "predictions": 94,
+          "references": 70,
+          "matches": 25,
+          "unmatched_candidates": 69,
+          "missed_annotations": 45,
+          "count_mae_per_patch": 2.0,
+          "count_bias_per_patch": 1.2,
+          "ap50_95": 0.046523119408630305
+        }
+      ]
+    },
+    "held_out_parent": {
+      "patches": 20,
+      "metrics": [
+        {
+          "ap": 0.07425742574257425,
+          "class_id": 0,
+          "predictions": 28,
+          "references": 111,
+          "matches": 15,
+          "unmatched_candidates": 13,
+          "missed_annotations": 96,
+          "count_mae_per_patch": 4.15,
+          "count_bias_per_patch": -4.15,
+          "ap50_95": 0.04610678925035361
+        },
+        {
+          "ap": 0.5975374104650214,
+          "class_id": 1,
+          "predictions": 190,
+          "references": 104,
+          "matches": 80,
+          "unmatched_candidates": 110,
+          "missed_annotations": 24,
+          "count_mae_per_patch": 4.3,
+          "count_bias_per_patch": 4.3,
+          "ap50_95": 0.28660209826076194
+        }
+      ]
+    },
+    "G0022111": {
+      "patches": 20,
+      "metrics": [
+        {
+          "ap": 0.18064175746101374,
+          "class_id": 0,
+          "predictions": 62,
+          "references": 94,
+          "matches": 27,
+          "unmatched_candidates": 35,
+          "missed_annotations": 67,
+          "count_mae_per_patch": 2.4,
+          "count_bias_per_patch": -1.6,
+          "ap50_95": 0.08796312805772785
+        },
+        {
+          "ap": 0.1178149087636036,
+          "class_id": 1,
+          "predictions": 128,
+          "references": 94,
+          "matches": 37,
+          "unmatched_candidates": 91,
+          "missed_annotations": 57,
+          "count_mae_per_patch": 3.7,
+          "count_bias_per_patch": 1.7,
+          "ap50_95": 0.041549177255326294
+        }
+      ]
+    },
+    "G0022239": {
+      "patches": 20,
+      "metrics": [
+        {
+          "ap": 0.16227567784789684,
+          "class_id": 0,
+          "predictions": 80,
+          "references": 112,
+          "matches": 33,
+          "unmatched_candidates": 47,
+          "missed_annotations": 79,
+          "count_mae_per_patch": 2.4,
+          "count_bias_per_patch": -1.6,
+          "ap50_95": 0.0758372493596377
+        },
+        {
+          "ap": 0.3076621194023879,
+          "class_id": 1,
+          "predictions": 184,
+          "references": 107,
+          "matches": 59,
+          "unmatched_candidates": 125,
+          "missed_annotations": 48,
+          "count_mae_per_patch": 3.95,
+          "count_bias_per_patch": 3.85,
+          "ap50_95": 0.1440879735176826
+        }
+      ]
+    },
+    "G0022373": {
+      "patches": 20,
+      "metrics": [
+        {
+          "ap": 0.06274556027031276,
+          "class_id": 0,
+          "predictions": 32,
+          "references": 87,
+          "matches": 11,
+          "unmatched_candidates": 21,
+          "missed_annotations": 76,
+          "count_mae_per_patch": 2.75,
+          "count_bias_per_patch": -2.75,
+          "ap50_95": 0.021452145214521455
+        },
+        {
+          "ap": 0.14212232301517566,
+          "class_id": 1,
+          "predictions": 134,
+          "references": 110,
+          "matches": 39,
+          "unmatched_candidates": 95,
+          "missed_annotations": 71,
+          "count_mae_per_patch": 2.4,
+          "count_bias_per_patch": 1.2,
+          "ap50_95": 0.037662529663218106
+        }
+      ]
+    }
+  }
+}

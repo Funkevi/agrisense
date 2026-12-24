@@ -1,0 +1,71 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AgriSense</title>
+<script>
+const pref=matchMedia('(prefers-color-scheme: dark)'),key='AgriVisionAI.theme',native=typeof window.desktopTheme==='string';
+let choice='System',temporary=false;
+try{choice=(native?desktopTheme:localStorage.getItem(key))||'System'}catch{temporary=true}
+function apply(){
+ if(!['Light','Dark','System'].includes(choice))choice='System';
+ document.documentElement.dataset.scheme=choice==='System'?(pref.matches?'Dark':'Light'):choice;
+ if(native)console.info('AgriVisionTheme:'+choice+':'+document.documentElement.dataset.scheme)
+}
+apply();pref.onchange=()=>{if(choice==='System')apply()};
+</script>
+<style>
+:root{color-scheme:light;--bg:#F2F7FF;--panel:#FFFFFF;--ink:#09254A;--muted:#39577B;--edge:#6985A7;--focus:#BA4800;--active:#1458C8;--on:#FFFFFF;--error:#9F3900;--axis:var(--muted);--map:var(--bg);--tip:var(--panel);--dialog:var(--panel)}
+[data-scheme=Dark]{color-scheme:dark;--bg:#071A33;--panel:#102B50;--ink:#FFFFFF;--muted:#BCD7FF;--edge:#7496BF;--focus:#FF973D;--active:#90C5FF;--on:#071A33;--error:#FFAB67}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.45 'Segoe UI',sans-serif;margin:auto;max-width:1600px;padding:0 clamp(12px,3vw,50px)}
+header,nav,.row,label,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}header{padding:16px 0;border-bottom:1px solid var(--edge)}strong{min-width:0;font-size:clamp(18px,5vw,23px);letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
+button,select,summary{background:var(--panel);color:var(--ink);border:1px solid var(--edge);font:inherit;font-weight:600;padding:10px 14px;min-height:46px;border-radius:10px;cursor:pointer;max-width:100%}
+button[aria-pressed=true],.primary{background:var(--active);color:var(--on);border-color:var(--active)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+small,p,footer{color:var(--muted)}small{font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,32%);gap:24px;margin:20px 0}
+aside,section{min-width:0}aside{padding:20px;background:var(--panel);border-radius:16px;align-self:start}
+canvas{display:block;width:100%;max-height:76vh;object-fit:contain;background:#071A33;border-radius:14px}
+nav{margin:14px 0}nav button{flex:1;padding:10px 6px}h1{font-size:23px;margin:6px 0 14px;overflow-wrap:anywhere}h2{margin:12px 0 4px;font-size:26px}
+b,em{display:inline-block;padding:5px 10px;background:#90C5FF;color:#071A33;border-radius:6px;font-weight:650;font-style:normal}em{background:#FF973D}
+summary{margin-top:10px}footer{font-size:14px;padding-bottom:20px}#status{font-weight:600;color:var(--active)}#failure{color:var(--error)}[hidden]{display:none}
+@media(max-width:790px){main{display:flex;flex-direction:column;gap:10px}aside{width:100%;padding:12px}header{padding:10px 0}nav{margin:8px 0}canvas{max-height:55vh}}
+</style>
+<header><strong><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1458C8"/><circle cx="28" cy="12" r="6" fill="#FF973D"/><path d="M6 13Q23 15 27 34M6 21Q16 22 19 34M6 28L10 34M24 23L35 19M29 29L35 27" stroke="#FFFFFF" fill="none" stroke-width="3"/></svg><span>AgriSense</span></strong>
+<small id=status>Offline · Local only · No sync</small><label>Theme <select id=theme><option>System</option><option>Light</option><option>Dark</option></select></label></header>
+<main><section><canvas width=1280 height=1280 aria-label="RGB crop patch. B marks sugar beet and W marks weed."></canvas></section><aside>
+<small>PHOTO ONLY &nbsp; / &nbsp; PAIMIO SB 2023</small><h1 id=title>No paired images loaded</h1>
+<div class=row><button id=prev aria-label="Previous patch">←</button><select id=patch aria-label="Image patch"></select><button id=next aria-label="Next patch">→</button></div>
+<nav><button>Photo</button><button>Labels</button><button>Baseline</button></nav>
+<h2 id=count aria-live=polite></h2><div id=legend hidden><b>B · Sugar beet</b> <em>W · Weed</em></div><p id=note></p>
+<div id=desktop hidden><button class=primary data-action=review>Review label</button> <button data-action=history>History</button><nav><button data-action=export>Export reviews</button><button data-action=undo>Undo review</button></nav></div>
+<p id=failure role=status></p>
+<small>1280 × 1280 px · RGB · Exact date unknown</small>
+<details><summary>Help and exports</summary><h3>AgriSense</h3><p>Run the pilot with paired Paimio JPG and normalized TXT files. Select a patch, then compare Labels with Baseline. Unmarked areas are unknown.</p><p>Desktop reviews stay local. Save a review before choosing Export reviews. The pilot saves image_detections.csv in the run folder. See docs/HOW_TO_USE.md.</p></details>
+<details><summary>Why is field mode unavailable?</summary><p>Overlap, coordinates and ground scale are unverified. Hectares need located coverage. Routing also needs permitted paths and gates.</p></details></aside></main>
+<footer>Victor Bloch · Zenodo 10716274 · CC BY 4.0 <span>Development imagery · No treatment recommendations</span></footer>
+<script>
+const data=/*SAMPLES*/[], select=document.querySelector('#patch'),ctx=document.querySelector('canvas').getContext('2d'),buttons=[...document.querySelectorAll('aside>nav button')],themeBox=document.querySelector('#theme');
+themeBox.value=choice;
+themeBox.onchange=()=>{choice=themeBox.value;apply();if(!native)try{localStorage.setItem(key,choice)}catch{temporary=true}if(temporary)failure.textContent='Storage unavailable. Theme lasts for this session.'};
+desktop.hidden=!native||!data.length;
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>console.info('AgriVisionAction:'+b.dataset.action));
+let mode=1,seq=0;
+data.forEach(d=>select.add(new Option(d.id)));
+prev.onclick=()=>{select.selectedIndex=(select.selectedIndex+data.length-1)%data.length;render()};
+next.onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%data.length;render()};
+document.onkeydown=e=>{if(e.key==='Escape')document.querySelectorAll('details').forEach(d=>d.open=false)};
+function render(){
+ if(!data.length){document.querySelectorAll('button,#patch').forEach(b=>b.disabled=true);note.textContent='Run the pilot with paired Paimio images and labels. See Help below.';return}
+ const token=++seq,d=data[select.selectedIndex],im=new Image(),boxes=[[],d.labels,d.pred][mode];
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ ctx.clearRect(0,0,1280,1280);
+ document.querySelector('#title').textContent=d.id;
+ count.textContent='Loading';legend.hidden=true;
+ im.onerror=()=>{if(token===seq)count.textContent='Image unavailable. Restore the run and reopen.'};
+ im.onload=()=>{if(token!==seq)return;ctx.drawImage(im,0,0);
+ for(let [index,[k,x,y,r,b]] of boxes.entries()){ctx.strokeStyle='#071A33';ctx.lineWidth=8;ctx.strokeRect(x,y,r-x,b-y);ctx.strokeStyle=ctx.fillStyle=k?'#FF973D':'#90C5FF';ctx.lineWidth=4;ctx.strokeRect(x,y,r-x,b-y);ctx.font='bold 26px sans-serif';ctx.strokeStyle='#071A33';ctx.strokeText((k?'W':'B')+(mode===1?' #'+index:''),Math.min(x+4,1170),Math.min(y+26,1275));ctx.fillText((k?'W':'B')+(mode===1?' #'+index:''),Math.min(x+4,1170),Math.min(y+26,1275))}
+ legend.hidden=!mode;
+ count.textContent=mode?boxes.length+(mode===1?' annotations':' candidates · '+boxes.filter(v=>v[0]===0).length+' beet / '+boxes.filter(v=>v[0]===1).length+' weed'):'Original photo';
+ note.textContent=['No overlays','Match the box number to Review label. Unmarked areas are unknown.','Green regions on training imagery. Many plants can be missed.'][mode]};
+ im.src=d.id+'.jpg'
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;render()});select.onchange=render;render()
+</script></html>
+
